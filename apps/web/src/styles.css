@@ -11,3 +11,8 @@ button:disabled { opacity: 0.4; cursor: default; }
 .result dt { font-weight: 600; }
 .result dd { margin: 0; }
 .note { font-size: 0.85rem; color: #6b6b70; margin-bottom: 0; }
+.result h2 { font-size: 1rem; margin: 1.25rem 0 0.4rem; }
+.result ul, .result ol { padding-left: 1.25rem; line-height: 1.5; }
+.warn { color: #8a4b00; background: #fff6e5; padding: 0.6rem 0.8rem; border-radius: 6px; }
+.sources a { color: #0b5cad; }
+.meta { color: #6b6b70; font-size: 0.85rem; }

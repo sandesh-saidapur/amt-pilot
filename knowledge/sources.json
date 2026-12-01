@@ -1,0 +1,51 @@
+{
+  "_note": "Week 2 seed corpus. Every fact is paraphrased from a page we actually fetched on the retrieval date. Pages that failed to load (make-it-in-germany.com, bamf.de) are NOT included. Gaps are listed in gaps.",
+  "retrieved": "2026-12-01",
+  "sources": [
+    {
+      "id": "rundfunkbeitrag-home",
+      "title": "Startseite - Der Rundfunkbeitrag",
+      "url": "https://www.rundfunkbeitrag.de/",
+      "authority": "Rundfunkbeitrag (Beitragsservice)",
+      "topic": "broadcast_fee",
+      "retrieved": "2026-12-01",
+      "facts": [
+        "The broadcast fee (Rundfunkbeitrag) is charged per apartment each month, regardless of how many people live there. The page gives 18.36 EUR per month.",
+        "Rundfunkbeitrag payment (Zahlung) can be monthly, quarterly, half-yearly or yearly. The page lists 55.08 EUR per quarter, 110.16 EUR per half year and 220.32 EUR per year.",
+        "Exemption or reduction is requested with an application form, under the heading 'Befreiung oder Ermäßigung beantragen'. A separate page covers exemptions.",
+        "Letters from the Beitragsservice show a 9-digit Beitragsnummer (contribution number) and a 10- or 15-digit Aktenzeichen (file reference).",
+        "The Beitragsservice warns that fake e-mails, SMS and messenger messages circulate, and that paid third-party offers are not required."
+      ]
+    },
+    {
+      "id": "bzst-home",
+      "title": "BZSt - Homepage",
+      "url": "https://www.bzst.de/EN/Home/home_node.html",
+      "authority": "Bundeszentralamt für Steuern (Federal Central Tax Office)",
+      "topic": "tax",
+      "retrieved": "2026-12-01",
+      "facts": [
+        "For questions about German public administration, the service line 115 is available Monday to Friday, 8:00 to 18:00.",
+        "The Federal Central Tax Office publishes a topic page on the identification number (Steuer-ID) for private individuals."
+      ]
+    },
+    {
+      "id": "bmg-krankenversicherung",
+      "title": "Krankenversicherung | Antworten auf wichtige Fragen | BMG",
+      "url": "https://www.bundesgesundheitsministerium.de/themen/krankenversicherung.html",
+      "authority": "Bundesministerium für Gesundheit (Federal Ministry of Health)",
+      "topic": "health_insurance",
+      "retrieved": "2026-12-01",
+      "facts": [
+        "This page is an overview of statutory health insurance (GKV). It links to an online guide on health insurance.",
+        "The citizens' phone line for health insurance questions is (030) 340 60 66-01."
+      ]
+    }
+  ],
+  "gaps": [
+    "No source yet for student health-insurance rules. The BMG online guide has not been reviewed.",
+    "No source yet for residence permit (Aufenthaltstitel) rules. The BAMF page returned 404 when fetched.",
+    "No source yet for university or Hochschule procedures.",
+    "make-it-in-germany.com returned a bot-check page and could not be read."
+  ]
+}

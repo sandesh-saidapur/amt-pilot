@@ -22,5 +22,5 @@ dev = [
 package = false
 
 [tool.pytest.ini_options]
-testpaths = ["apps/api/tests", "docai/tests"]
-pythonpath = [".", "apps/api", "docai"]
+testpaths = ["apps/api/tests", "docai/tests", "knowledge/tests"]
+pythonpath = [".", "apps/api", "docai", "knowledge"]

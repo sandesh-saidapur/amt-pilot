@@ -19,10 +19,11 @@ from .ingest import OCRBackend, load_letter_text
 from .schema import LetterExtraction
 
 
-def extract_letter(pdf_path: Path | str, ocr: OCRBackend | None = None) -> LetterExtraction:
+def read_letter(pdf_path: Path | str, ocr: OCRBackend | None = None) -> tuple[LetterExtraction, str]:
+    """Return the extraction and the letter text. The text is for in-memory use only; do not persist it."""
     loaded = load_letter_text(Path(pdf_path), ocr=ocr)
     text = loaded.text
-    return LetterExtraction(
+    extraction = LetterExtraction(
         sender=extract_sender(text),
         letter_type=classify(text),
         deadline=extract_deadline(text),
@@ -31,3 +32,8 @@ def extract_letter(pdf_path: Path | str, ocr: OCRBackend | None = None) -> Lette
         page_count=loaded.page_count,
         text_source=loaded.text_source,
     )
+    return extraction, text
+
+
+def extract_letter(pdf_path: Path | str, ocr: OCRBackend | None = None) -> LetterExtraction:
+    return read_letter(pdf_path, ocr=ocr)[0]

@@ -5,18 +5,26 @@ explains it in plain English, extracts the deadline, amounts and reference numbe
 
 **Information only, not legal advice.** For decisions, contact the issuing office.
 
-## Status: Week 1
+## Status: Week 2
 
+Week 1 (done):
 - Document AI pipeline (`docai/`): PDF text layer first, OCR fallback hook, classifier, and field extraction to
   the `LetterExtraction` JSON schema (`docai/amt_docai/schema.py`).
 - Evaluation on 5 synthetic letters (`eval/`). The test gate is 95% key-field accuracy (sender, deadline,
   amount, reference number).
-- FastAPI backend (`apps/api/`): `POST /api/letters/extract`.
-- React + TypeScript upload UI (`apps/web/`).
-- Docker Compose with Ollama and Qdrant, and GitHub Actions CI.
+- React + TypeScript upload UI (`apps/web/`), Docker Compose with Ollama and Qdrant, GitHub Actions CI.
 
-Not built yet: OCR for scans and photos (Tesseract is optional and not installed here), local LLM explanations,
-citations, the MCP server, and the agents.
+Week 2 (in progress):
+- Official-source corpus (`knowledge/sources.json`). Each fact is paraphrased from a page we fetched on
+  2026-12-01, with its URL and retrieval date. Known gaps are listed in the file.
+- Retrieval (`knowledge/amt_knowledge/retriever.py`): lexical TF-IDF, restricted to the letter's topic.
+  It runs with no network or model. Qdrant and embeddings are the planned upgrade.
+- English explanation with numbered citations (`knowledge/amt_knowledge/explain.py`). The guardrail: if no
+  source covers the letter type, the answer says so instead of guessing.
+- `POST /api/letters/explain` returns the explanation, citations and disclaimer.
+
+Not built yet: OCR for scans and photos (Tesseract is optional and not installed here), local LLM wording,
+residence-permit and university sources, the MCP server, and the agents.
 
 ## Layout
 

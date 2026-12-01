@@ -34,3 +34,28 @@ def test_rejects_non_pdf() -> None:
         files={"file": ("letter.pdf", b"hello world", "application/pdf")},
     )
     assert response.status_code == 422
+
+
+def test_explain_returns_citations_and_disclaimer() -> None:
+    pdf = LETTERS_DIR / "04_broadcast_fee.pdf"
+    with pdf.open("rb") as handle:
+        response = client.post(
+            "/api/letters/explain", files={"file": ("letter.pdf", handle, "application/pdf")}
+        )
+    assert response.status_code == 200
+    body = response.json()
+    assert body["official_info"]
+    assert body["citations"][0]["url"].startswith("https://")
+    assert body["citations"][0]["retrieved"] == "2026-12-01"
+    assert "not legal advice" in body["disclaimer"]
+
+
+def test_explain_states_missing_source_instead_of_guessing() -> None:
+    pdf = LETTERS_DIR / "01_residence_permit.pdf"
+    with pdf.open("rb") as handle:
+        response = client.post(
+            "/api/letters/explain", files={"file": ("letter.pdf", handle, "application/pdf")}
+        )
+    body = response.json()
+    assert body["official_info"] == []
+    assert body["no_source_note"]

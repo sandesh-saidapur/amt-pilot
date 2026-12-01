@@ -1,19 +1,9 @@
 import { useState, type FormEvent } from "react";
-import type { LetterExtraction } from "./types";
-
-const TYPE_LABELS: Record<string, string> = {
-  residence_permit: "Residence permit (Ausländerbehörde)",
-  tax: "Tax office (Finanzamt)",
-  health_insurance: "Health insurance (Krankenkasse)",
-  broadcast_fee: "Broadcast fee (Rundfunkbeitrag)",
-  university: "University",
-  other: "Other",
-  unknown: "Could not classify",
-};
+import type { Explanation } from "./types";
 
 export function App() {
   const [file, setFile] = useState<File | null>(null);
-  const [result, setResult] = useState<LetterExtraction | null>(null);
+  const [result, setResult] = useState<Explanation | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -26,12 +16,12 @@ export function App() {
     try {
       const body = new FormData();
       body.append("file", file);
-      const response = await fetch("/api/letters/extract", { method: "POST", body });
+      const response = await fetch("/api/letters/explain", { method: "POST", body });
       if (!response.ok) {
         const detail = await response.json().catch(() => ({}));
         throw new Error(detail.detail ?? `Request failed (${response.status})`);
       }
-      setResult((await response.json()) as LetterExtraction);
+      setResult((await response.json()) as Explanation);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Unknown error");
     } finally {
@@ -43,7 +33,7 @@ export function App() {
     <main className="container">
       <h1>Amt-Pilot</h1>
       <p className="lede">
-        Upload a German official letter. Amt-Pilot reads it locally and shows the key facts.
+        Upload a German official letter. Amt-Pilot reads it locally and explains it in English with sources.
         This is information, not legal advice. For decisions, contact the issuing office.
       </p>
 
@@ -54,33 +44,45 @@ export function App() {
           onChange={(event) => setFile(event.target.files?.[0] ?? null)}
         />
         <button type="submit" disabled={!file || busy}>
-          {busy ? "Reading letter…" : "Read letter"}
+          {busy ? "Reading letter…" : "Explain letter"}
         </button>
       </form>
 
       {error && <p className="error">{error}</p>}
 
       {result && (
-        <section className="result" aria-label="Extraction result">
-          <dl>
-            <dt>Sender</dt>
-            <dd>{result.sender ?? "Not found"}</dd>
-            <dt>Type</dt>
-            <dd>{TYPE_LABELS[result.letter_type] ?? result.letter_type}</dd>
-            <dt>Deadline</dt>
-            <dd>{result.deadline ?? "Not found"}</dd>
-            <dt>Amounts</dt>
-            <dd>
-              {result.amounts.length
-                ? result.amounts.map((a) => `${a.value.toFixed(2)} ${a.currency}`).join(", ")
-                : "None found"}
-            </dd>
-            <dt>Reference number</dt>
-            <dd>{result.reference_number ?? "Not found"}</dd>
-          </dl>
-          <p className="note">
-            Read from {result.page_count} page(s) via {result.text_source}. The letter was not stored.
-          </p>
+        <section className="result" aria-label="Explanation">
+          <p>{result.summary}</p>
+          {result.deadline_note && <p><strong>Deadline:</strong> {result.deadline_note}</p>}
+
+          {result.official_info.length > 0 && (
+            <>
+              <h2>What the official sources say</h2>
+              <ul>
+                {result.official_info.map((line, i) => (
+                  <li key={i}>{line}</li>
+                ))}
+              </ul>
+            </>
+          )}
+
+          {result.no_source_note && <p className="warn">{result.no_source_note}</p>}
+
+          {result.citations.length > 0 && (
+            <>
+              <h2>Sources</h2>
+              <ol className="sources">
+                {result.citations.map((c) => (
+                  <li key={c.number}>
+                    <a href={c.url} target="_blank" rel="noreferrer">{c.title}</a>
+                    <span className="meta"> · {c.authority} · retrieved {c.retrieved}</span>
+                  </li>
+                ))}
+              </ol>
+            </>
+          )}
+
+          <p className="note">{result.disclaimer} The letter was not stored.</p>
         </section>
       )}
     </main>

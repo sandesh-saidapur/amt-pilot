@@ -1,4 +1,4 @@
-// Mirrors docai/amt_docai/schema.py (LetterExtraction).
+// Mirrors docai/amt_docai/schema.py (LetterExtraction) and knowledge/amt_knowledge/explain.py (Explanation).
 export type LetterType =
   | "residence_permit"
   | "tax"
@@ -22,4 +22,21 @@ export interface LetterExtraction {
   language: string;
   page_count: number;
   text_source: string;
+}
+
+export interface SourceRef {
+  number: number;
+  title: string;
+  url: string;
+  authority: string;
+  retrieved: string;
+}
+
+export interface Explanation {
+  summary: string;
+  deadline_note: string | null;
+  official_info: string[];
+  citations: SourceRef[];
+  no_source_note: string | null;
+  disclaimer: string;
 }
