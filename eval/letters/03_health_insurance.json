@@ -1,0 +1,9 @@
+{
+  "sender": "Muster-Krankenkasse Nord",
+  "letter_type": "health_insurance",
+  "deadline": "2027-01-28",
+  "amounts": [
+    186.45
+  ],
+  "reference_number": "A123456789"
+}

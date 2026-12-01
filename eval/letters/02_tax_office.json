@@ -1,0 +1,9 @@
+{
+  "sender": "Finanzamt Beispielhausen",
+  "letter_type": "tax",
+  "deadline": "2027-03-10",
+  "amounts": [
+    412.0
+  ],
+  "reference_number": "12/345/67890"
+}

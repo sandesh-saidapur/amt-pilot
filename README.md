@@ -1,0 +1,64 @@
+# Amt-Pilot
+
+An AI guide through German bureaucracy for international students. Upload an official letter; Amt-Pilot
+explains it in plain English, extracts the deadline, amounts and reference number, and cites sources.
+
+**Information only, not legal advice.** For decisions, contact the issuing office.
+
+## Status: Week 1
+
+- Document AI pipeline (`docai/`): PDF text layer first, OCR fallback hook, classifier, and field extraction to
+  the `LetterExtraction` JSON schema (`docai/amt_docai/schema.py`).
+- Evaluation on 5 synthetic letters (`eval/`). The test gate is 95% key-field accuracy (sender, deadline,
+  amount, reference number).
+- FastAPI backend (`apps/api/`): `POST /api/letters/extract`.
+- React + TypeScript upload UI (`apps/web/`).
+- Docker Compose with Ollama and Qdrant, and GitHub Actions CI.
+
+Not built yet: OCR for scans and photos (Tesseract is optional and not installed here), local LLM explanations,
+citations, the MCP server, and the agents.
+
+## Layout
+
+```
+apps/api/      FastAPI backend
+apps/web/      React + TypeScript (Vite)
+docai/         OCR and extraction
+eval/          synthetic test letters and generator
+mcp_server/    MCP tools (Week 3)
+agents/        router and specialist agents (v2)
+knowledge/     crawlers, graph, vector index (v2)
+```
+
+## Run the tests
+
+Requires [uv](https://docs.astral.sh/uv/).
+
+```bash
+uv sync --extra dev
+uv run pytest -q
+```
+
+## Run locally
+
+```bash
+PYTHONPATH=docai:apps/api uv run uvicorn app.main:app --app-dir apps/api --port 8000
+```
+
+```bash
+cd apps/web && npm install && npm run dev
+```
+
+Open http://localhost:5173. Dev requests to `/api` are proxied to port 8000.
+
+## Run with Docker
+
+```bash
+docker compose up --build
+```
+
+## Privacy
+
+- Letters are processed locally and are not stored. Uploads go to a temp file that is deleted after parsing.
+- Test data is synthetic. Fictional authorities, names and numbers are used throughout `eval/letters/`.
+  Never commit real letters.
