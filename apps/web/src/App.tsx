@@ -7,6 +7,28 @@ export function App() {
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
+  async function downloadIcs() {
+    if (!file) return;
+    setError(null);
+    try {
+      const body = new FormData();
+      body.append("file", file);
+      const response = await fetch("/api/letters/deadline.ics", { method: "POST", body });
+      if (!response.ok) {
+        const detail = await response.json().catch(() => ({}));
+        throw new Error(detail.detail ?? `Calendar download failed (${response.status})`);
+      }
+      const url = URL.createObjectURL(await response.blob());
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "amt-pilot-deadline.ics";
+      link.click();
+      URL.revokeObjectURL(url);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Unknown error");
+    }
+  }
+
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!file) return;
@@ -67,6 +89,20 @@ export function App() {
           )}
 
           {result.no_source_note && <p className="warn">{result.no_source_note}</p>}
+
+          {result.checklist.length > 0 && (
+            <>
+              <h2>Checklist</h2>
+              <ul className="checklist">
+                {result.checklist.map((item, i) => (
+                  <li key={i}>{item.text}</li>
+                ))}
+              </ul>
+              {result.checklist.some((item) => item.due_date) && (
+                <button type="button" onClick={downloadIcs}>Add deadline to calendar (.ics)</button>
+              )}
+            </>
+          )}
 
           {result.citations.length > 0 && (
             <>

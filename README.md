@@ -23,8 +23,12 @@ Week 2 (in progress):
   source covers the letter type, the answer says so instead of guessing.
 - `POST /api/letters/explain` returns the explanation, citations and disclaimer.
 
-Not built yet: OCR for scans and photos (Tesseract is optional and not installed here), local LLM wording,
-residence-permit and university sources, the MCP server, and the agents.
+Week 3 (in progress):
+- Action checklist and calendar download (`POST /api/letters/deadline.ics`).
+- MCP server (`mcp_server/`): source search, draft letters (not official forms) and `.ics` deadlines.
+
+Not built yet: first users, OCR for scans and photos (Tesseract is optional and not installed here), local LLM wording,
+residence-permit and university sources, and the agents.
 
 ## Layout
 
@@ -33,7 +37,7 @@ apps/api/      FastAPI backend
 apps/web/      React + TypeScript (Vite)
 docai/         OCR and extraction
 eval/          synthetic test letters and generator
-mcp_server/    MCP tools (Week 3)
+mcp_server/    MCP tools
 agents/        router and specialist agents (v2)
 knowledge/     crawlers, graph, vector index (v2)
 ```
@@ -50,7 +54,7 @@ uv run pytest -q
 ## Run locally
 
 ```bash
-PYTHONPATH=docai:apps/api uv run uvicorn app.main:app --app-dir apps/api --port 8000
+PYTHONPATH=docai:knowledge:apps/api uv run uvicorn app.main:app --app-dir apps/api --port 8000
 ```
 
 ```bash

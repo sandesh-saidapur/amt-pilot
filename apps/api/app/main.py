@@ -15,9 +15,11 @@ import tempfile
 from pathlib import Path
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi.responses import Response
 
 from amt_docai import LetterExtraction, read_letter
 from amt_knowledge import Explanation, explain
+from amt_knowledge.actions import make_deadline_ics
 
 MAX_UPLOAD_BYTES = int(os.environ.get("AMT_MAX_UPLOAD_BYTES", 10 * 1024 * 1024))
 
@@ -66,3 +68,24 @@ async def explain_letter(file: UploadFile = File(...)) -> Explanation:
     """Extraction plus an English explanation with citations. The letter text is used in memory only."""
     extraction, text = await _read_upload(file)
     return explain(extraction, letter_text_hint=text)
+
+
+@app.post("/api/letters/deadline.ics")
+async def deadline_ics(file: UploadFile = File(...)) -> Response:
+    """Calendar file with the letter's deadline and a reminder 3 days before. 404 if the letter has no deadline."""
+    extraction, _text = await _read_upload(file)
+    if extraction.deadline is None:
+        raise HTTPException(status_code=404, detail="No deadline found in this letter.")
+    sender = extraction.sender or "official letter"
+    body = make_deadline_ics(
+        extraction.deadline,
+        summary=f"Deadline: {sender}",
+        description="Deadline stated in your letter. Information only, not legal advice. "
+        "Check the letter and the issuing office.",
+    )
+    return Response(
+        content=body,
+        media_type="text/calendar",
+        headers={"Content-Disposition": 'attachment; filename="amt-pilot-deadline.ics"'},
+    )
+

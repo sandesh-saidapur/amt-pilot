@@ -32,11 +32,17 @@ export interface SourceRef {
   retrieved: string;
 }
 
+export interface ActionItem {
+  text: string;
+  due_date: string | null;
+}
+
 export interface Explanation {
   summary: string;
   deadline_note: string | null;
   official_info: string[];
   citations: SourceRef[];
   no_source_note: string | null;
+  checklist: ActionItem[];
   disclaimer: string;
 }

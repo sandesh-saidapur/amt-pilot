@@ -9,6 +9,7 @@ dependencies = [
     "pydantic>=2.7",
     "pypdf>=5.0",
     "python-multipart>=0.0.9",
+    "mcp>=2.4,<3",
 ]
 
 [project.optional-dependencies]
@@ -22,5 +23,5 @@ dev = [
 package = false
 
 [tool.pytest.ini_options]
-testpaths = ["apps/api/tests", "docai/tests", "knowledge/tests"]
-pythonpath = [".", "apps/api", "docai", "knowledge"]
+testpaths = ["apps/api/tests", "docai/tests", "knowledge/tests", "mcp_server/tests"]
+pythonpath = [".", "apps/api", "docai", "knowledge", "mcp_server"]

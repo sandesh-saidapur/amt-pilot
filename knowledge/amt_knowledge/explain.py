@@ -14,6 +14,7 @@ from __future__ import annotations
 from pydantic import BaseModel, Field
 
 from amt_docai import LetterExtraction, LetterType
+from amt_knowledge.actions import ActionItem, build_checklist
 from amt_knowledge.retriever import Citation, Retriever, default_retriever
 
 DISCLAIMER = (
@@ -46,6 +47,7 @@ class Explanation(BaseModel):
     official_info: list[str] = Field(default_factory=list, description="Sentences from sources, each cited")
     citations: list[SourceRef] = Field(default_factory=list)
     no_source_note: str | None = None
+    checklist: list[ActionItem] = Field(default_factory=list)
     disclaimer: str = DISCLAIMER
 
 
@@ -90,6 +92,7 @@ def explain(
                 "Amt-Pilot has no official source for this type of letter yet, so it cannot explain the "
                 "rules that apply. Please check with the issuing office."
             ),
+            checklist=build_checklist(letter, []),
         )
 
     numbers = _cite_map([h.chunk.citation for h in hits])
@@ -110,4 +113,5 @@ def explain(
         deadline_note=deadline_note,
         official_info=official_info,
         citations=citations,
+        checklist=build_checklist(letter, [(c.number, c.title) for c in citations]),
     )
